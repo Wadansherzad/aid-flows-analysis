@@ -41,3 +41,6 @@ desktop.ini
 # --- AI assistant working instructions (kept local, see README "How I built this") ---
 CLAUDE.md
 .claude/
+
+# --- PDF build intermediates (PDFs themselves are committed) ---
+docs/final/build/

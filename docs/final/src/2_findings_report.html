@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Findings Report – Aid to Fragile States and Afghanistan after 2021</title>
+<style>{{css}}</style></head><body>
+
+<section class="cover">
+  <div class="kicker">Portfolio project · Guide 2 of 3</div>
+  <h1>Aid to Fragile States and Afghanistan after 2021</h1>
+  <div class="sub">Findings report: how official development aid changed from 2010 to 2024, by donor and sector, and what changed after the Taliban takeover</div>
+  <div class="meta">
+    Wadan Sherzad · December 2026<br>
+    Data: OECD Creditor Reporting System (CRS) and OECD <i>States of Fragility 2025</i><br>
+    Repository: <a href="https://github.com/Wadansherzad/aid-flows-analysis">github.com/Wadansherzad/aid-flows-analysis</a>
+  </div>
+</section>
+
+<h2 style="margin-top:0">Executive summary</h2>
+<p>This report analyses 3,043,420 aid records from the OECD Creditor Reporting System, covering official development assistance (ODA) to 153 countries from 2010 to 2024. It compares the 61 fragile contexts on the OECD's 2025 list with other countries, and looks closely at Afghanistan before and after August 2021.</p>
+<table>
+  <tr><th>Average aid per year</th><th class="num">2018–20</th><th class="num">2022–24</th><th class="num">Change</th></tr>
+  <tr><td>All fragile states</td><td class="num">$104.1bn</td><td class="num">$103.0bn</td><td class="num">−1.0%</td></tr>
+  <tr><td>Afghanistan</td><td class="num">$4.8bn</td><td class="num">$3.2bn</td><td class="num">−32%</td></tr>
+  <tr><td>Non-fragile countries</td><td class="num">$60.6bn</td><td class="num">$96.5bn</td><td class="num">+59% (mostly Ukraine)</td></tr>
+  <tr><td>All countries</td><td class="num">$164.7bn</td><td class="num">$199.4bn</td><td class="num">+21%</td></tr>
+</table>
+<ol>
+  <li><b>Fragile states got none of the growth in aid.</b> Their aid stayed flat while total aid rose 21%. Their share of country aid fell from 64.4% (2019) to 52.6% (2024). Most of the extra money went to Ukraine.</li>
+  <li><b>Afghanistan has fallen every year since 2021:</b> $4.3bn (2022), $3.2bn (2023), $2.2bn (2024), compared with $7.6bn in 2010.</li>
+  <li><b>In Afghanistan, aid moved from building a state to emergency help.</b> Humanitarian aid rose from 12% to 48% of the total; governance &amp; security fell from 36% to 7%. Health kept its funding.</li>
+  <li><b>Development banks left Afghanistan.</b> The World Bank's IDA cut its aid by 89% and the Asian Development Bank by 37%. The US remained the largest donor (−19%); Japan was the only top-10 donor that increased (+11%).</li>
+</ol>
+<div class="box"><span class="label">Recommendations in brief</span>Plan Afghan programmes for further shrinking budgets; diversify funding towards donors that are increasing; use health as the bridge between humanitarian and long-term work; use the "flat share" evidence in advocacy; and rerun the analysis after each OECD data release. Details in section 7.</div>
+
+<h2 class="new-page">1. Introduction and question</h2>
+<p>Fragile states, countries with weak institutions, conflict or high exposure to crises, receive more than half of all aid that can be assigned to a country (57.8% over 2010–2024 in this data). At the same time, donor budgets have come under pressure from new crises, above all the war in Ukraine since 2022. Afghanistan is a special case: after the Taliban took power in August 2021, many donors suspended direct cooperation with the new government.</p>
+<p><b>Question:</b> How did aid to fragile states, especially Afghanistan, change from 2010 to 2024, by donor and sector, and what changed after 2021?</p>
+<p><b>Audience:</b> managers at donor agencies and NGOs who plan programmes and funding in fragile contexts.</p>
+
+<h2>2. Data sources</h2>
+<table>
+  <tr><th style="width:26%">Source</th><th>What it contains</th><th style="width:28%">How it was obtained</th></tr>
+  <tr><td><b>OECD Creditor Reporting System (CRS)</b>, full bulk file <code>CRS.parquet</code></td><td>One row per aid activity per year, reported by donors: donor, recipient, sector, flow type, commitments and disbursements in current and constant USD. 6,258,380 rows, 102 columns, 1973–2025 (1.18 GB).</td><td>Downloaded manually from the OECD file server on 8 December 2026 (scripted downloads are blocked).</td></tr>
+  <tr><td><b>OECD <i>States of Fragility 2025</i></b>, data behind Infographic 2.2</td><td>The 61 contexts with high or extreme fragility, rated on six dimensions.</td><td>StatLink <a href="https://stat.link/8zp963">stat.link/8zp963</a>; saved as data/reference/fragile_states_2025.csv.</td></tr>
+</table>
+
+<h2>3. Data coverage</h2>
+<h3>What is included and why</h3>
+<table>
+  <tr><th style="width:24%">Dimension</th><th style="width:34%">Included</th><th>Excluded, and why</th></tr>
+  <tr><td>Years</td><td>2010–2024</td><td>Before 2010: outside the question. 2025: incomplete (only 12,448 rows in total, 80 for Afghanistan).</td></tr>
+  <tr><td>Flows</td><td>ODA: grants, loans and equity (<code>category = 10</code>)</td><td>Other official flows and private flows are not "aid" by the OECD definition. This also removes the largest single row, a $20bn US official loan with no specific recipient country.</td></tr>
+  <tr><td>Recipients</td><td>153 individual countries (3-letter ISO code)</td><td>Regional and "unspecified" recipients, e.g. "Bilateral, unspecified": they cannot be assigned to one country. This removes 42% of ODA value.</td></tr>
+  <tr><td>Amounts</td><td>Disbursements (money paid out), USD millions, constant prices</td><td>Commitments (promises) are not used for totals. Negative amounts (repayments) are kept so that totals net correctly.</td></tr>
+  <tr><td>Duplicates</td><td>–</td><td>1,158 rows identical in all 102 columns (0.005% of value); 711 remained after the other rules and were dropped.</td></tr>
+  <tr><td>Fragile states</td><td>61 contexts on the 2025 list, applied to all years</td><td>A fixed list compares the same countries over time.</td></tr>
+</table>
+<p><b>After cleaning:</b> 3,043,420 rows, 153 countries (61 fragile), total disbursements of <b>$2,331bn</b> for 2010–2024. Each cleaning step and the rows it removed are documented in the project's data quality report.</p>
+<h3>Missing data</h3>
+<ul>
+  <li>The key fields are almost complete: year, donor, recipient, purpose and flow type 0% missing; sector 0.11%; region 0.83%. After cleaning there are no missing donors or sectors.</li>
+  <li>2.18% of cleaned rows have a commitment but no disbursement. They add nothing to disbursement totals and were left out of the dashboard tables.</li>
+</ul>
+<h3>Known coverage gaps</h3>
+<ul>
+  <li><b>Türkiye</b> appears in the data only from 2015. Before/after-2021 comparisons are not affected.</li>
+  <li><b>2023–2024</b> figures are often revised by donors later.</li>
+  <li><b>Regional aid</b> that also benefits fragile states is not counted (see "Recipients" above).</li>
+</ul>
+
+<h2 class="new-page">4. Method</h2>
+<ol>
+  <li><b>Profile</b> the raw file with DuckDB (SQL): types, missing values, duplicates and outliers.</li>
+  <li><b>Clean</b> with five documented SQL rules (years, ODA, countries, duplicates, rows without amounts), with row counts after each rule.</li>
+  <li><b>Flag fragile states</b> by joining the OECD 2025 list; the CRS has no fragility field. The join was checked to keep every row (3,043,420 before and after).</li>
+  <li><b>Group recipients</b> into three groups: Afghanistan, other fragile states and non-fragile countries.</li>
+  <li><b>Compare periods:</b> average aid per year in <b>2018–2020</b> (before) vs <b>2022–2024</b> (after). 2021 is a transition year and belongs to neither side. Three-year averages smooth out one-off spikes.</li>
+  <li><b>Group sectors</b> into 11 broad groups using the official DAC sector code hierarchy (e.g. 7xx = humanitarian).</li>
+  <li><b>Rank donors</b> by their total for 2010–2024, separately for Afghanistan and for all fragile states.</li>
+  <li><b>Validate</b> every result: groups add up to totals, shares add up to 100%, and the dashboard totals equal the analysis totals.</li>
+</ol>
+<p>All heavy processing ran in DuckDB; only small summary tables were used for charts (Python/matplotlib) and the Power BI dashboard. The code is described in Guide 1 (Concepts &amp; Code Guide).</p>
+
+<h2>5. Findings</h2>
+<h3>5.1 Fragile states got none of the growth in aid</h3>
+{{img:results/charts/c1_fragile_vs_nonfragile.png|Chart 1: ODA disbursements to fragile and non-fragile countries, 2010–2024 (constant USD bn)}}
+<p>Aid to fragile states rose from $72.7bn (2010) to a peak of $113.2bn (2020), then stayed between $99bn and $105bn a year (2021–2024). Comparing the periods, it averaged <b>$104.1bn</b> a year in 2018–20 and <b>$103.0bn</b> in 2022–24 (−1.0%). Over the same periods total country aid rose from $164.7bn to $199.4bn (+21%). As a result, the fragile share of country aid fell from 64.4% in 2019 to 52.6% in 2024.</p>
+<p>The growth went to non-fragile countries (+59%, from $60.6bn to $96.5bn a year), and almost all of it to <b>Ukraine</b>, whose aid rose from $2.0bn to $35.7bn a year. Without Ukraine, aid to non-fragile countries was roughly flat (about +3%). Donors therefore did not cut fragile states overall, but fragile states received none of the new money.</p>
+
+<h3 class="new-page" style="break-before:page">5.2 Afghanistan: a long decline that sped up after 2021</h3>
+{{img:results/charts/c2_afghanistan_trend.png|Chart 2: ODA disbursements to Afghanistan per year, 2010–2024 (constant USD bn)}}
+<p>Aid to Afghanistan fell from $7.6bn in 2010 to $4.4bn in 2018, during the international troop drawdown. It stayed around $5bn from 2019 to 2021, then fell every year after the takeover: <b>$4.3bn (2022), $3.2bn (2023), $2.2bn (2024)</b>. That is −48% from 2022 to 2024 alone. Afghanistan's share of all aid to fragile states fell from 10.5% (2010) to 2.1% (2024).</p>
+{{img:results/charts/c3_before_after_2021.png|Chart 3: change in average yearly aid, 2022–24 vs 2018–20, by recipient group}}
+<p>Comparing the periods, Afghanistan's aid fell by <b>32%</b> (from $4.8bn to $3.2bn a year), while aid to other fragile states was stable (+0.5%).</p>
+
+<h3 class="new-page" style="break-before:page">5.3 From building a state to emergency help</h3>
+{{img:results/charts/c4_sector_shift.png|Chart 4: sector mix of aid, 2018–20 vs 2022–24, Afghanistan vs other fragile states}}
+<table>
+  <tr><th>Afghanistan, sector group</th><th class="num">2018–20 ($m/yr)</th><th class="num">2022–24 ($m/yr)</th><th class="num">Share before</th><th class="num">Share after</th><th class="num">Change (pp)</th></tr>
+  <tr><td>Humanitarian</td><td class="num">558</td><td class="num">1,559</td><td class="num">11.7%</td><td class="num">48.1%</td><td class="num">+36.4</td></tr>
+  <tr><td>Health &amp; population</td><td class="num">379</td><td class="num">394</td><td class="num">7.9%</td><td class="num">12.1%</td><td class="num">+4.2</td></tr>
+  <tr><td>Governance &amp; security</td><td class="num">1,725</td><td class="num">232</td><td class="num">36.2%</td><td class="num">7.1%</td><td class="num">−29.1</td></tr>
+  <tr><td>Economic infrastructure</td><td class="num">579</td><td class="num">108</td><td class="num">12.1%</td><td class="num">3.3%</td><td class="num">−8.8</td></tr>
+  <tr><td>Budget &amp; food support</td><td class="num">311</td><td class="num">73</td><td class="num">6.5%</td><td class="num">2.3%</td><td class="num">−4.2</td></tr>
+  <tr><td>Education</td><td class="num">301</td><td class="num">159</td><td class="num">6.3%</td><td class="num">4.9%</td><td class="num">−1.4</td></tr>
+</table>
+<p class="small">Six largest changes shown; source: results/tables/t4_sectors_2021.csv.</p>
+<p>Humanitarian aid to Afghanistan almost tripled (+$1.0bn a year), while governance &amp; security fell by $1.5bn a year. Health is the only large sector that held its funding in money terms ($379m → $394m). <b>Other fragile states show no such shift:</b> their sector shares changed by less than 3 percentage points.</p>
+
+<h3 class="new-page" style="break-before:page">5.4 Who still funds Afghanistan</h3>
+{{img:results/charts/c5_afghanistan_donors.png|Chart 5: top 10 donors to Afghanistan, average yearly aid 2018–20 vs 2022–24}}
+<table>
+  <tr><th>Donor (top 10 by 2010–24 total)</th><th class="num">Share 2010–24</th><th class="num">2018–20 ($m/yr)</th><th class="num">2022–24 ($m/yr)</th><th class="num">Change</th></tr>
+  <tr><td>United States</td><td class="num">40.6%</td><td class="num">1,360</td><td class="num">1,105</td><td class="num">−18.7%</td></tr>
+  <tr><td>Germany</td><td class="num">9.8%</td><td class="num">470</td><td class="num">302</td><td class="num">−35.8%</td></tr>
+  <tr><td>United Kingdom</td><td class="num">7.4%</td><td class="num">412</td><td class="num">312</td><td class="num">−24.2%</td></tr>
+  <tr><td>EU Institutions</td><td class="num">7.3%</td><td class="num">468</td><td class="num">357</td><td class="num">−23.7%</td></tr>
+  <tr><td>Japan</td><td class="num">5.0%</td><td class="num">116</td><td class="num">129</td><td class="num">+10.9%</td></tr>
+  <tr><td>World Bank (IDA)</td><td class="num">4.1%</td><td class="num">461</td><td class="num">52</td><td class="num">−88.7%</td></tr>
+  <tr><td>Asian Development Bank</td><td class="num">3.9%</td><td class="num">287</td><td class="num">182</td><td class="num">−36.6%</td></tr>
+  <tr><td>Canada</td><td class="num">2.5%</td><td class="num">128</td><td class="num">85</td><td class="num">−33.7%</td></tr>
+  <tr><td>Sweden</td><td class="num">2.2%</td><td class="num">141</td><td class="num">91</td><td class="num">−35.4%</td></tr>
+  <tr><td>Norway</td><td class="num">1.7%</td><td class="num">94</td><td class="num">66</td><td class="num">−29.8%</td></tr>
+</table>
+<p class="small">Source: results/tables/t3_top_donors.csv.</p>
+<p>The <b>development banks</b> made the deepest cuts: IDA −89% and the Asian Development Bank −37%. Across all fragile states, by contrast, IDA <i>grew</i> by 33%, so its exit is specific to Afghanistan. The <b>US</b> remained by far the largest donor at $1.1bn a year. <b>Japan</b> is the only top-10 donor that increased. In the dashboard, which ranks donors by their 2018–20 average, the IMF's concessional trust funds also appear, falling from $166m a year to zero.</p>
+
+<h3>5.5 Donors to fragile states as a whole</h3>
+<table>
+  <tr><th>Donor</th><th class="num">2018–20 ($m/yr)</th><th class="num">2022–24 ($m/yr)</th><th class="num">Change</th></tr>
+  <tr><td>United States</td><td class="num">16,815</td><td class="num">17,650</td><td class="num">+5.0%</td></tr>
+  <tr><td>World Bank (IDA)</td><td class="num">16,041</td><td class="num">21,373</td><td class="num">+33.2%</td></tr>
+  <tr><td>EU Institutions</td><td class="num">7,237</td><td class="num">6,165</td><td class="num">−14.8%</td></tr>
+  <tr><td>Türkiye*</td><td class="num">9,845</td><td class="num">6,552</td><td class="num">−33.4%</td></tr>
+  <tr><td>Germany</td><td class="num">6,230</td><td class="num">5,236</td><td class="num">−16.0%</td></tr>
+  <tr><td>United Kingdom</td><td class="num">5,730</td><td class="num">2,352</td><td class="num">−58.9%</td></tr>
+  <tr><td>Japan</td><td class="num">3,922</td><td class="num">5,295</td><td class="num">+35.0%</td></tr>
+  <tr><td>Global Fund</td><td class="num">3,111</td><td class="num">3,969</td><td class="num">+27.6%</td></tr>
+  <tr><td>France</td><td class="num">3,140</td><td class="num">3,633</td><td class="num">+15.7%</td></tr>
+</table>
+<p class="small">* Türkiye reports the cost of hosting Syrian refugees in Türkiye as aid to Syria; this is not money sent to Syria. Source: results/tables/t3_top_donors.csv (top donors by 2010–24 total; the IMF's concessional trust funds, rank 10, are left out of this table).</p>
+<p>The <b>UK</b> made the largest cut among major donors (−59%). IDA, Japan, the Global Fund and France increased. Donor exposure is shifting, so organisations that rely on one or two donors face a real funding risk.</p>
+
+<h2 class="new-page">6. Interactive dashboard</h2>
+<p>A three-page Power BI dashboard (Overview, Afghanistan, Donors &amp; sectors) lets users filter by year, region and recipient group. It is built on the same validated data: its totals equal the analysis totals.</p>
+{{img:results/dashboard/p1_overview.png|Dashboard page 1: Overview (USD bn, constant prices)}}
+
+<h2>7. Key insights and recommendations</h2>
+<h3>Insights</h3>
+<ol>
+  <li>Fragile states' aid stopped growing after 2020 while total aid kept rising, so their share fell by about 12 percentage points.</li>
+  <li>Afghanistan's decline is long-term and accelerating, not a one-off drop in 2021–22.</li>
+  <li>In Afghanistan, donors shifted from state-building to humanitarian aid; elsewhere the sector mix stayed stable, so this change is specific to Afghanistan.</li>
+  <li>Multilateral development banks withdrew from Afghanistan while bilateral donors stayed at lower levels.</li>
+  <li>The donor landscape for fragile states is shifting: the UK and EU Institutions are cutting, while IDA, Japan, the Global Fund and France are increasing.</li>
+</ol>
+<h3>Recommendations for a donor or NGO manager</h3>
+<ol>
+  <li><b>Plan Afghanistan programmes for a further shrinking budget, not a recovery.</b> Aid fell in each of the three years after 2021 (−48% from 2022 to 2024). Prioritise core services and prepare exit or handover plans for each programme.</li>
+  <li><b>Spread funding across more donors, especially those that are increasing.</b> In Afghanistan, Japan is the only top-10 donor that increased. Across fragile states, Japan, the Global Fund and France increased while the UK and EU Institutions cut. NGOs that depend on UK or IDA funding should prepare proposals for growing donors now.</li>
+  <li><b>Use health as the bridge between humanitarian and development work.</b> Health is the only large Afghan sector that kept its funding. With almost half of aid now humanitarian (short-term by design), multi-year health programmes are the most realistic way to protect long-term outcomes.</li>
+  <li><b>Make the case for fragile states with the "flat share" numbers.</b> Fragile states have had no real-terms increase since 2020, while total aid rose about 21%. This is concrete, sourced evidence for advocacy and donor strategy reviews.</li>
+  <li><b>Track the data every year and treat recent years with care.</b> 2023–24 figures are often revised and 2025 is incomplete. Rerun this reproducible pipeline after each CRS release before making budget decisions.</li>
+</ol>
+
+<h2 class="new-page">8. Limitations</h2>
+<ul>
+  <li><b>Descriptive, not causal.</b> The analysis shows <i>what</i> changed, not <i>why</i>. Links to the troop drawdown or the takeover are context, not proven causes.</li>
+  <li><b>Country-allocable aid only.</b> Regional and unspecified ODA (42% of ODA value) is excluded, so totals are lower than headline ODA figures.</li>
+  <li><b>Fixed fragility list.</b> The 2025 list is applied to all years, so countries that became fragile recently also count as fragile in 2010. The OECD's year-by-year lists are not public.</li>
+  <li><b>Recent data may change.</b> Donors often revise 2023–24 figures.</li>
+  <li><b>Reporting practices differ.</b> Türkiye reports refugee-hosting costs as aid to Syria, and appears in the data only from 2015. Multilateral donors (IDA, EU) partly pass on money from bilateral donors, so donor totals overlap in meaning.</li>
+  <li><b>Delivery channels are not analysed.</b> A likely part of the post-2021 story is a shift in how aid is delivered (for example from government to UN agencies and NGOs). The CRS records channels, but this analysis did not test it; it is a natural next step.</li>
+</ul>
+
+<h2>9. Reproducibility</h2>
+<p>All code, documentation and summary results are on GitHub: <a href="https://github.com/Wadansherzad/aid-flows-analysis">github.com/Wadansherzad/aid-flows-analysis</a>. After downloading the two source files, six scripts rebuild every table in this report; the README lists the steps. Every design decision and its trade-off is recorded in docs/decisions.md.</p>
+
+</body></html>

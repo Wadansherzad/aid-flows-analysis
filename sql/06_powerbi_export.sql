@@ -25,7 +25,7 @@ WHERE year BETWEEN 2010 AND 2024
   -- (otherwise ~5k fact rows would be NULL).
   AND disbursement_usd_m IS NOT NULL;
 
--- FACT: sum the 3M rows down to ~240k. Only this aggregate leaves DuckDB.
+-- FACT: sum the 3M rows down to ~325k (324,944). Only this aggregate leaves DuckDB.
 CREATE OR REPLACE VIEW fact_aid AS
 SELECT year, donor_name, recipient_iso3, sector_group,
        ROUND(SUM(disbursement_usd_m), 4) AS disbursement_usd_m

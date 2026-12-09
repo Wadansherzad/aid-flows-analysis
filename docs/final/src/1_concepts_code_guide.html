@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Concepts &amp; Code Guide – Aid to Fragile States</title>
+<style>{{css}}</style></head><body>
+
+<section class="cover">
+  <div class="kicker">Portfolio project · Guide 1 of 3</div>
+  <h1>Concepts &amp; Code Guide</h1>
+  <div class="sub">Aid to fragile states and Afghanistan after 2021: the tools, concepts and real code behind the analysis</div>
+  <div class="meta">
+    Wadan Sherzad · December 2026<br>
+    Repository: <a href="https://github.com/Wadansherzad/aid-flows-analysis">github.com/Wadansherzad/aid-flows-analysis</a><br>
+    Every code block in this guide is copied automatically from the project files at build time; the file and line numbers are shown above each block.
+  </div>
+</section>
+
+<h2 style="margin-top:0">Contents</h2>
+<ol class="toc">
+  <li>The project in one page</li>
+  <li>Why these tools</li>
+  <li>DuckDB and views</li>
+  <li>Parquet</li>
+  <li>Cleaning with SQL: CTEs and documented rules</li>
+  <li>Validating every step in Python</li>
+  <li>Adding reference data: the LEFT JOIN</li>
+  <li>Aggregation: GROUP BY, FILTER and CASE</li>
+  <li>The before/after design</li>
+  <li>Grouping sectors with CASE</li>
+  <li>Window functions and QUALIFY</li>
+  <li>Star schema for Power BI</li>
+  <li>DAX measures</li>
+  <li>Charts</li>
+  <li>Reproducibility and Git</li>
+  <li>Glossary</li>
+</ol>
+
+<h2>1. The project in one page</h2>
+<p><b>Question:</b> How did aid to fragile states, especially Afghanistan, change from 2010 to 2024, by donor and sector, and what changed after the Taliban takeover in August 2021?</p>
+<p><b>Data:</b> the OECD Creditor Reporting System (CRS), one Parquet file of 1.18 GB with 6,258,380 rows and 102 columns (1973–2025), plus the list of 61 fragile contexts from the OECD <i>States of Fragility 2025</i> report.</p>
+<div class="flow">
+  <div class="step"><b>Raw CRS</b>6.26M rows<br>Parquet</div><span class="arrow">→</span>
+  <div class="step"><b>DuckDB view</b>01_load_raw</div><span class="arrow">→</span>
+  <div class="step"><b>Clean (SQL)</b>02_clean<br>3.04M rows</div><span class="arrow">→</span>
+  <div class="step"><b>Fragile flag</b>03_fragile_flag</div><span class="arrow">→</span>
+  <div class="step"><b>Analysis</b>04, 05<br>4 small tables</div><span class="arrow">→</span>
+  <div class="step"><b>Charts</b>Jupyter</div><span class="arrow">+</span>
+  <div class="step"><b>Power BI</b>06 star schema</div>
+</div>
+<table>
+  <tr><th>Stage</th><th>SQL</th><th>Python runner (runs the SQL and checks it)</th><th>Output</th></tr>
+  <tr><td>Load &amp; profile</td><td>sql/01_load_raw.sql</td><td>notebooks/profile_raw.py</td><td>docs/data_quality.md</td></tr>
+  <tr><td>Clean</td><td>sql/02_clean.sql</td><td>notebooks/clean_crs.py</td><td>data/processed/crs_clean.parquet</td></tr>
+  <tr><td>Fragile flag</td><td>sql/03_fragile_flag.sql</td><td>notebooks/build_fragile_list.py</td><td>view crs_analysis, data/sample</td></tr>
+  <tr><td>Trends, before/after</td><td>sql/04_trends.sql</td><td>notebooks/analyse_trends.py</td><td>results/tables/t1, t2</td></tr>
+  <tr><td>Donors, sectors</td><td>sql/05_donors_sectors.sql</td><td>notebooks/analyse_donors_sectors.py</td><td>results/tables/t3, t4</td></tr>
+  <tr><td>Charts</td><td>–</td><td>notebooks/07_charts.ipynb</td><td>results/charts/c1–c5</td></tr>
+  <tr><td>Power BI export</td><td>sql/06_powerbi_export.sql</td><td>notebooks/export_powerbi.py</td><td>dashboard/data/*.csv</td></tr>
+</table>
+<p><b>The guiding rule:</b> the full data never goes into pandas or Excel. DuckDB does the heavy work in SQL, and only small aggregated tables (15 rows, 3 rows, 20 rows…) come back to Python and Power BI.</p>
+
+<h2 class="new-page">2. Why these tools</h2>
+<table>
+  <tr><th style="width:15%">Tool</th><th style="width:28%">Used for</th><th>Why it was chosen (and the alternative)</th></tr>
+  <tr><td><b>DuckDB</b></td><td>Loading, profiling, cleaning, analysis</td><td>An analytical SQL database that runs inside Python with no server. It queries a 1.2 GB Parquet file directly on a laptop. <i>Alternative:</i> pandas would need to load all 6.26M × 102 values into memory; PostgreSQL would need a server and a slow import.</td></tr>
+  <tr><td><b>Parquet</b></td><td>Raw and cleaned data</td><td>A columnar, compressed file format: queries read only the columns they need. The cleaned 3M rows fit in 116 MB. <i>Alternative:</i> CSV is larger, slower and loses data types.</td></tr>
+  <tr><td><b>SQL</b></td><td>All transformations</td><td>Readable, declarative and standard in every data team. Each cleaning rule is a visible step in a file that can be reviewed. </td></tr>
+  <tr><td><b>Python</b></td><td>Running the SQL, validation checks, charts</td><td>Glues the steps together and checks results with assertions. pandas is only used on small result tables.</td></tr>
+  <tr><td><b>Jupyter + matplotlib</b></td><td>Static charts</td><td>Charts sit next to their interpretation, and PNGs render on GitHub without extra software.</td></tr>
+  <tr><td><b>Power BI + DAX</b></td><td>Interactive dashboard</td><td>The most widely used BI tool in German companies; the star schema and DAX measures are skills employers ask for.</td></tr>
+  <tr><td><b>Git + GitHub</b></td><td>Version control, portfolio</td><td>A public, reproducible record of the work. Large data stays out of Git; a 20,000-row sample is included instead.</td></tr>
+</table>
+
+<h2>3. DuckDB and views</h2>
+<p><b>Concept.</b> DuckDB is an <i>in-process</i> analytical database: it runs inside the Python program (no server, no installation beyond <code>pip install duckdb</code>) and is built for fast aggregations over many rows. A <b>view</b> is a saved query with a name. It stores no data; every time you query the view, DuckDB runs the query again.</p>
+{{code:sql/01_load_raw.sql:7-9}}
+<p><b>What it does.</b> <code>read_parquet</code> lets SQL query the file as if it were a table. Wrapping it in a view called <code>crs_raw</code> means every later query can simply say <code>FROM crs_raw</code>.</p>
+<p><b>Why a view, not a table (decision D5):</b> a table would copy all 1.18 GB into the database file. The view reads the Parquet file directly, so there is one copy of the data and the database file stays small.</p>
+<div class="box talk"><span class="label">In an interview</span>"I used DuckDB because it can run SQL directly on a 1.2 GB Parquet file on my laptop. Only aggregated results came back into Python, so I never had memory problems."</div>
+
+<h2>4. Parquet</h2>
+<p><b>Concept.</b> CSV stores data row by row as text. Parquet stores it <b>column by column</b>, compressed and with data types. If a query needs only 3 of 102 columns, DuckDB reads only those 3 columns from disk ("projection pushdown").</p>
+{{code:sql/02_clean.sql:45-49}}
+<p class="small">These are the last lines of the cleaning file: the <code>)</code> closes the cleaning query that starts with <code>COPY (</code>, shown in full in section 5.</p>
+<p><b>What it does.</b> <code>COPY (…) TO … (FORMAT parquet, COMPRESSION zstd)</code> writes the result of the cleaning query to a new Parquet file, compressed with the zstd algorithm. Then a view points to the new file. Result: 3,043,420 rows and 23 columns in 116 MB.</p>
+
+<h2 class="new-page">5. Cleaning with SQL: CTEs and documented rules</h2>
+<p><b>Concept.</b> A <b>CTE</b> (common table expression) is a named step inside one query, written with <code>WITH name AS (…)</code>. Each step reads the one before. This turns the cleaning into a readable list of rules, R1 to R5.</p>
+{{code:sql/02_clean.sql:6-26}}
+<ul>
+  <li><b>R1</b> keeps 2010–2024; 2025 is incomplete (only 12,448 rows).</li>
+  <li><b>R2</b> keeps ODA only (<code>category = 10</code>): by the OECD definition, "aid" means ODA, so other official flows and private flows are dropped.</li>
+  <li><b>R3</b> keeps country recipients: <code>regexp_matches(…, '^[A-Z]{3}$')</code> keeps only codes of exactly three capital letters (like AFG). Regional and "unspecified" recipients have other codes.</li>
+  <li><b>R4</b> <code>SELECT DISTINCT *</code> drops rows that are identical in <i>all</i> 102 columns. It runs <i>before</i> columns are removed, so rows that only look alike in the kept columns are not lost.</li>
+  <li><b>R5</b> drops rows with no amount at all. <code>IS NOT NULL</code> is needed because in SQL, <code>NULL = NULL</code> is not true.</li>
+</ul>
+<table>
+  <tr><th>Rule</th><th class="num">Rows after</th><th class="num">Dropped</th><th class="num">Disbursements after</th></tr>
+  <tr><td>R0 raw file</td><td class="num">6,258,380</td><td class="num">–</td><td class="num">$7,303bn</td></tr>
+  <tr><td>R1 years 2010–2024</td><td class="num">4,330,081</td><td class="num">1,928,299</td><td class="num">$5,463bn</td></tr>
+  <tr><td>R2 ODA only</td><td class="num">3,965,666</td><td class="num">364,415</td><td class="num">$4,051bn</td></tr>
+  <tr><td>R3 country recipients only</td><td class="num">3,186,520</td><td class="num">779,146</td><td class="num">$2,331bn</td></tr>
+  <tr><td>R4 exact duplicates</td><td class="num">3,185,809</td><td class="num">711</td><td class="num">$2,331bn</td></tr>
+  <tr><td>R5 rows with no money</td><td class="num">3,043,420</td><td class="num">142,389</td><td class="num">$2,331bn</td></tr>
+</table>
+<div class="box warn"><span class="label">Trade-off to be able to explain</span>R3 removes 42% of ODA value. This is aid that cannot be assigned to one country (regional programmes, administration, refugee costs in donor countries). The results are therefore "country-allocable ODA", the standard basis for comparing recipients, but lower than headline ODA totals.</div>
+<p><b>Amounts:</b> <code>usd_disbursement_defl</code> = disbursements (money actually paid, not promised) in USD millions at <b>constant prices</b> (adjusted for inflation), so 2010 and 2024 are comparable. Negative values are kept because they are loan repayments.</p>
+
+<h2>6. Validating every step in Python</h2>
+<p><b>Concept.</b> A transformation is only trusted when it is checked. Each Python runner executes the SQL file and then tests the result: row counts before and after each rule, duplicates, missing values and totals.</p>
+{{code:notebooks/clean_crs.py:17-37}}
+<p><b>What it does.</b> The <code>steps</code> dictionary rebuilds each rule as a query. The loop counts the rows and sums the money after each rule and prints how many rows each rule dropped, which produced the table in section 5. Only one row of numbers per rule comes back to Python, never the data itself. The helper <code>one()</code> returns a single result row (<code>fetchall()</code> is used because DuckDB 2 removed <code>fetchone()</code>).</p>
+
+<h2 class="new-page">7. Adding reference data: the LEFT JOIN</h2>
+<p><b>Concept.</b> The CRS has no "fragile state" field, so the OECD list of 61 fragile contexts (a small CSV) is joined to the data. A <b>LEFT JOIN</b> keeps every row from the left table (the aid data) and adds matching information from the right table where it exists.</p>
+{{code:sql/03_fragile_flag.sql:7-16}}
+<p><b>What it does.</b> For a fragile country the join finds a match, so <code>f.recipient_iso3 IS NOT NULL</code> is TRUE. For other countries there is no match, the right side is NULL, and the flag is FALSE. An INNER JOIN would have <i>dropped</i> all non-fragile countries.</p>
+<p><b>Check:</b> the list has exactly one row per ISO3 code, so the join cannot duplicate rows. Confirmed in the runner: <code>crs_analysis</code> has 3,043,420 rows, exactly the same as <code>crs_clean</code>, of which 1,547,950 are fragile.</p>
+<p><b>Design choice (D7):</b> the 2025 list is applied to all years, so trends compare the <i>same</i> group of countries over time. The trade-off is that a country that became fragile recently counts as fragile in 2010 too.</p>
+{{code:sql/03_fragile_flag.sql:18-20}}
+<p>The same file writes the <b>20,000-row sample</b> for GitHub. <code>reservoir, 42</code> is a random sampling method with a fixed seed, so every run picks the same rows.</p>
+
+<h2>8. Aggregation: GROUP BY, FILTER and CASE</h2>
+{{code:sql/04_trends.sql:6-18}}
+<ul>
+  <li><b>GROUP BY year</b> turns 3 million rows into 15 rows, one per year.</li>
+  <li><b>FILTER (WHERE …)</b> sums only the rows that match, so one pass over the data gives the fragile, non-fragile and Afghanistan totals side by side. It replaces the longer <code>SUM(CASE WHEN … THEN x END)</code>.</li>
+  <li>DuckDB lets a column use an alias defined earlier in the same SELECT (<code>fragile_usd_m / total_usd_m</code>), which keeps the formula readable.</li>
+</ul>
+<p><b>Check in the runner:</b> fragile + non-fragile = total in every year, and the 15-year total equals the cleaned data total ($2,331bn), so no row was lost or counted twice.</p>
+
+<h2 class="new-page">9. The before/after design</h2>
+<p><b>Concept.</b> To measure "what changed after 2021", the analysis compares <b>average yearly aid in 2018–2020</b> with <b>2022–2024</b>. 2021 is shown separately as a transition year, because it mixes the old and the new regime (decision D8). Three-year averages smooth out one-off spikes, and equal windows keep the comparison fair.</p>
+{{code:sql/04_trends.sql:20-51}}
+<ul>
+  <li>The first <code>CASE</code> labels each row with its period; the second with its recipient group.</li>
+  <li><code>SUM(…) / COUNT(DISTINCT year)</code> turns a period total into an average per year.</li>
+  <li>The final SELECT puts the periods side by side (a "pivot") with <code>MAX(…) FILTER</code> and calculates the % change.</li>
+</ul>
+<table>
+  <tr><th>Recipient group</th><th class="num">2018–20 avg ($m)</th><th class="num">2021 ($m)</th><th class="num">2022–24 avg ($m)</th><th class="num">Change</th></tr>
+  <tr><td>Other fragile</td><td class="num">99,298.1</td><td class="num">99,675.8</td><td class="num">99,753.7</td><td class="num">+0.5%</td></tr>
+  <tr><td>Non-fragile</td><td class="num">60,611.8</td><td class="num">68,819.2</td><td class="num">96,452.2</td><td class="num">+59.1%</td></tr>
+  <tr><td>Afghanistan</td><td class="num">4,767.8</td><td class="num">5,016.5</td><td class="num">3,243.7</td><td class="num">−32.0%</td></tr>
+</table>
+<p class="small">Source: results/tables/t2_before_after_2021.csv. The +59% for non-fragile countries is almost entirely Ukraine (from $2.0bn to $35.7bn a year).</p>
+
+<h2>10. Grouping sectors with CASE</h2>
+<p><b>Concept.</b> The CRS uses about 40 three-digit DAC sector codes, too many for a chart. The official code hierarchy groups them: the first digit(s) give the broad area (decision D9).</p>
+{{code:sql/05_donors_sectors.sql:15-26}}
+<div class="box warn"><span class="label">A detail worth knowing</span><code>CASE</code> stops at the <b>first</b> matching line. "Governance &amp; security" (150–159) lies inside the range 140–199, so it must be checked <i>before</i> "Water &amp; other social". Otherwise governance aid would be counted as social aid. The same CASE is copied into the Power BI export, so the dashboard and the analysis use identical groups.</div>
+
+<h2 class="new-page">11. Window functions and QUALIFY</h2>
+<p><b>Concept.</b> A <b>window function</b> calculates across a group of rows <i>without</i> collapsing them, for example a rank or a share of a total. <code>OVER (PARTITION BY scope)</code> means "do this separately for each scope".</p>
+{{code:sql/05_donors_sectors.sql:31-55}}
+<ul>
+  <li><code>ROW_NUMBER() OVER (PARTITION BY scope ORDER BY total_2010_24 DESC)</code> ranks donors 1, 2, 3… separately for Afghanistan and for all fragile states.</li>
+  <li><code>SUM(total_2010_24) OVER (PARTITION BY scope)</code> is the scope total on every row, so each donor's share can be calculated in the same row.</li>
+  <li><code>QUALIFY rank &lt;= 10</code> filters on the result of a window function, like WHERE does for normal columns.</li>
+  <li><code>* EXCLUDE (scope)</code> means "all columns except scope", a DuckDB shortcut.</li>
+  <li>Averages divide by <b>3</b>, not by the number of years with data: a donor that stopped giving (e.g. the IMF in Afghanistan) must average $0, not be skipped.</li>
+</ul>
+
+<h2>12. Star schema for Power BI</h2>
+<p><b>Concept.</b> A <b>star schema</b> has one <b>fact table</b> in the middle (the numbers, at a fixed level of detail called the <i>grain</i>) and small <b>dimension tables</b> around it (descriptions used for filtering and labels). It is the standard model in Power BI and keeps DAX simple (decision D11).</p>
+<table>
+  <tr><th>Table</th><th>Rows</th><th>Contents</th></tr>
+  <tr><td><b>fact_aid</b></td><td class="num">324,944</td><td>year × donor × recipient × sector group → disbursement ($m); 15 MB</td></tr>
+  <tr><td>dim_year</td><td class="num">15</td><td>year, period label (Earlier / Before / Transition / After)</td></tr>
+  <tr><td>dim_recipient</td><td class="num">153</td><td>ISO3, name, region, is_fragile, scope</td></tr>
+  <tr><td>dim_donor</td><td class="num">110</td><td>one row per donor name</td></tr>
+  <tr><td>dim_sector</td><td class="num">11</td><td>sector group, sort order</td></tr>
+</table>
+{{code:sql/06_powerbi_export.sql:28-46}}
+<p><b>What it does.</b> <code>GROUP BY ALL</code> groups by every non-aggregated column, reducing 3 million rows to 324,944. <code>BOOL_OR</code> is TRUE if any row is TRUE; <code>ANY_VALUE</code> takes one value, which is safe because each ISO3 code has exactly one name and region (checked below).</p>
+{{code:notebooks/export_powerbi.py:29-45}}
+<p><b>Checks before Power BI sees the data:</b> the fact total equals the source total; no duplicate keys; no missing values; every key in the fact table exists in its dimension. <code>ANTI JOIN</code> returns rows <i>without</i> a match, so 0 rows means full coverage.</p>
+
+<h2 class="new-page">13. DAX measures</h2>
+<p><b>Concept.</b> A <b>measure</b> is a formula that Power BI calculates for whatever is currently selected: a year in a slicer, a bar in a chart, a row in a table. That selection is called the <b>filter context</b>. The same measure therefore gives the total on a card and the per-donor value in a table.</p>
+{{dax:Total Aid ($m)}}
+{{dax:Fragile Aid ($m)}}
+<p><b>CALCULATE</b> changes the filter context: here it adds "only fragile recipients" before summing.</p>
+{{dax:Fragile Share %}}
+<p><b>REMOVEFILTERS</b> clears filters on a table, so the denominator is the total for <i>all</i> recipients. <b>DIVIDE</b> is a safe division that returns blank instead of an error when dividing by zero.</p>
+<div class="box warn"><span class="label">Limitation to know</span>Because <code>REMOVEFILTERS ( dim_recipient )</code> clears <i>all</i> recipient filters, including Region, selecting one region shows fragile aid in that region as a share of the <b>world</b> total, not of that region's total. With no region selected (as in the screenshots) the value is correct: 57.8%.</div>
+{{dax:Avg Yearly Before ($m)}}
+{{dax:Change After vs Before %}}
+{{dax:Fragile Change After vs Before %}}
+<p>The before/after measures ignore the Year slicer (<code>REMOVEFILTERS ( dim_year )</code>) and filter on the period label from <code>dim_year</code>, then divide by 3 years, exactly like the SQL in section 9. The fragile version reuses the general measure, so the logic lives in one place.</p>
+{{dax:YoY Change %}}
+<p><b>VAR</b> stores an intermediate result with a name, which makes the formula readable and avoids calculating the same thing twice.</p>
+{{dax:Total Aid ($bn)}}
+<h3>Lessons from building the dashboard</h3>
+<ul>
+  <li><b>Units:</b> the data is already in $ millions, so Power BI's "Billions" display unit divided again and showed 0.00. The fix was a measure that divides by 1,000.</li>
+  <li><b>Encoding (D12):</b> a CSV read as Windows-1252 instead of UTF-8 turned "Türkiye" into a blank donor. The fix was setting File Origin to 65001 (UTF-8) in Power Query.</li>
+  <li><b>Page filters:</b> a hidden slicer that kept the page on fragile states was replaced by a locked page-level filter, which viewers cannot change or delete by accident.</li>
+</ul>
+
+<h2 class="new-page">14. Charts</h2>
+<p>The chart notebook reads <b>only</b> the small result tables in results/tables, never the large data (decision D10). Principles used: the title states the finding, value axes start at 0, the years before, during and after 2021 have consistent colours, and every chart has a two-line interpretation under it.</p>
+{{img:results/charts/c4_sector_shift.png|Chart c4: sector mix of aid to Afghanistan vs other fragile states, 2018–20 vs 2022–24}}
+
+<h2>15. Reproducibility and Git</h2>
+<ul>
+  <li><b>Everything rebuilds from scratch</b> by running six scripts in order (listed in the README), after downloading two files by hand (the OECD server blocks scripted downloads).</li>
+  <li><b>requirements.txt</b> pins the exact package versions (duckdb 2.0.1, pandas 3.0.3, …).</li>
+  <li><b>Decisions log</b> (docs/decisions.md) records each choice and its trade-off, D1–D15.</li>
+  <li><b>.gitignore</b> keeps raw and processed data out of Git; a 20,000-row sample is committed so others can try the SQL.</li>
+</ul>
+{{code:.gitignore:1-6}}
+
+<h2>16. Glossary</h2>
+<table>
+  <tr><th style="width:24%">Term</th><th>Meaning</th></tr>
+  <tr><td>ODA</td><td>Official development assistance: government aid with development as its main purpose, on concessional terms (OECD definition).</td></tr>
+  <tr><td>CRS</td><td>Creditor Reporting System: the OECD database of aid activities reported by donors, one row per activity per year.</td></tr>
+  <tr><td>Disbursement / commitment</td><td>Money actually paid out in a year / money promised. This project uses disbursements.</td></tr>
+  <tr><td>Constant prices</td><td>Amounts adjusted for inflation to one base year, so different years can be compared.</td></tr>
+  <tr><td>Country-allocable ODA</td><td>ODA that can be assigned to one recipient country (excludes regional and unspecified aid).</td></tr>
+  <tr><td>Fragile context</td><td>A country or territory rated as having high or extreme fragility in the OECD <i>States of Fragility 2025</i> report (61 contexts).</td></tr>
+  <tr><td>Multilateral donor</td><td>An international organisation that gives aid, e.g. the World Bank's IDA, the EU Institutions or the Global Fund. They are partly funded by bilateral donors.</td></tr>
+  <tr><td>pp (percentage points)</td><td>The difference between two percentages: a share going from 12% to 48% is +36 pp.</td></tr>
+  <tr><td>Grain</td><td>The level of detail of one row in a fact table (here: year × donor × recipient × sector group).</td></tr>
+  <tr><td>Filter context</td><td>In Power BI, the set of filters (slicers, chart selections, rows) a measure is evaluated under.</td></tr>
+</table>
+
+</body></html>

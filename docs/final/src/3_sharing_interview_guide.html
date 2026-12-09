@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sharing &amp; Interview Guide – Aid to Fragile States</title>
+<style>{{css}}
+.qa { break-inside: avoid; margin: 0 0 9pt; }
+.qa .q { font-weight: 700; color: #0b2e59; margin-bottom: 2pt; }
+.qa .a { margin: 0 0 0 10pt; padding-left: 8pt; border-left: 2px solid #d0d7de; }
+.copy { border: 1px dashed #8c959f; background: #fafbfc; padding: 6pt 9pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.copy .label { font-size: 8pt; color: #57606a; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3pt; }
+</style></head><body>
+
+<section class="cover">
+  <div class="kicker">Portfolio project · Guide 3 of 3</div>
+  <h1>Sharing &amp; Interview Guide</h1>
+  <div class="sub">How to present the aid-flows project to employers in Germany: pitch, GitHub, CV, LinkedIn, and likely interview questions with suggested answers</div>
+  <div class="meta">
+    Wadan Sherzad · December 2026<br>
+    Repository: <a href="https://github.com/Wadansherzad/aid-flows-analysis">github.com/Wadansherzad/aid-flows-analysis</a><br>
+    All facts and numbers in this guide come from the project (README, docs/insights.md, results/tables). Adapt the suggested answers to your own words; they must stay true.
+  </div>
+</section>
+
+<h2 style="margin-top:0">1. The project in 30 seconds</h2>
+<p>Use this when someone asks "Tell me about a project", or in the first minute of a case discussion. Learn the structure, not the exact words.</p>
+<div class="copy"><span class="label">30-second pitch</span>
+"I analysed three million OECD aid records to answer one question: how did aid to fragile states, and especially to Afghanistan, change after the Taliban takeover in 2021? I cleaned and analysed the data with SQL in DuckDB, checked every step with row counts and totals, and built a Power BI dashboard. The main finding: aid to fragile states stayed flat while total aid rose 21%, mainly because of Ukraine, and aid to Afghanistan fell by a third and shifted from state-building to humanitarian aid. From that I wrote five recommendations for donor and NGO managers."</div>
+
+<h3>The 2-minute walkthrough (for a screen-share or a case interview)</h3>
+<ol>
+  <li><b>Question and why it matters</b> (20 s): fragile states receive most country aid; 2021 changed everything in Afghanistan; Ukraine changed donor budgets.</li>
+  <li><b>Data</b> (20 s): OECD CRS, 6.3 million rows and 102 columns; kept ODA disbursements to countries, 2010–2024, at constant prices: 3.04 million rows.</li>
+  <li><b>Method</b> (30 s): DuckDB + SQL, five documented cleaning rules, a fragile-state flag from the OECD 2025 list, and a before/after comparison of 2018–20 vs 2022–24 averages with 2021 as a transition year.</li>
+  <li><b>Findings</b> (30 s): show the README charts or dashboard page 1, then page 2 (Afghanistan).</li>
+  <li><b>So what</b> (20 s): two recommendations (plan for shrinking Afghan budgets; diversify towards growing donors) and one limitation (descriptive, not causal).</li>
+</ol>
+<div class="box talk"><span class="label">Tip</span>Always end with a limitation. It shows you understand the data rather than just charting it, and it invites a good follow-up question that you have already prepared.</div>
+
+<h2 class="new-page">2. Sharing the project</h2>
+<h3>2.1 GitHub</h3>
+<ul>
+  <li><b>Done:</b> public repository, README with findings, charts and dashboard screenshots, description and topics, private noreply email in commits.</li>
+  <li><b>Pin it:</b> on your GitHub profile page click <i>Customize your pins</i> and select <i>aid-flows-analysis</i>, so it is the first thing a visitor sees.</li>
+  <li><b>Profile README (optional):</b> create a repository named exactly <code>Wadansherzad</code> with a README of 3–4 lines: who you are, what kind of role you are looking for, and a link to this project.</li>
+  <li><b>Link the PDFs:</b> the three guides are in <code>docs/final/</code>; GitHub shows them in the browser. The findings report is the best "one-click" link for non-technical readers.</li>
+  <li><b>Power BI:</b> the .pbix file needs Power BI Desktop (Windows) to open, so most visitors will only see the screenshots. That is normal. If an interviewer wants to see it live, open it on your own laptop during the call.</li>
+</ul>
+
+<h3>2.2 CV entry</h3>
+<p>Put it under <b>Projects</b> (German CV: <i>Projekte</i> or <i>Projekterfahrung</i>), with the GitHub link. Keep it to three lines: what you did, what you found, what you built.</p>
+<div class="copy"><span class="label">English CV</span>
+<b>Data analysis project: Aid to fragile states and Afghanistan after 2021</b> (OECD data, 2026) · github.com/Wadansherzad/aid-flows-analysis
+<ul>
+  <li>Analysed 3 million OECD aid records (2010–2024) with SQL (DuckDB) and Python; cleaned the data with five documented rules and validated row counts and totals at every step.</li>
+  <li>Showed that aid to fragile states stayed flat (−1%) while total aid rose 21%, and that aid to Afghanistan fell 32% after 2021, shifting from governance (36% → 7%) to humanitarian aid (12% → 48%).</li>
+  <li>Built a 3-page Power BI dashboard on a star schema (fact table of 325,000 rows, 17 DAX measures) and wrote 5 recommendations for donor and NGO managers.</li>
+</ul></div>
+<div class="copy"><span class="label">German CV (Lebenslauf)</span>
+<b>Datenanalyse-Projekt: Entwicklungshilfe für fragile Staaten und Afghanistan nach 2021</b> (OECD-Daten, 2026) · github.com/Wadansherzad/aid-flows-analysis
+<ul>
+  <li>Analyse von 3 Mio. OECD-Datensätzen (2010–2024) mit SQL (DuckDB) und Python; Datenbereinigung nach fünf dokumentierten Regeln mit Prüfung von Zeilenzahlen und Summen in jedem Schritt.</li>
+  <li>Ergebnis: Die Hilfe für fragile Staaten stagnierte (−1 %), während die Gesamthilfe um 21 % stieg; die Hilfe für Afghanistan sank nach 2021 um 32 % und verlagerte sich von Regierungsführung (36 % → 7 %) zu humanitärer Hilfe (12 % → 48 %).</li>
+  <li>Interaktives Power-BI-Dashboard (3 Seiten) auf Basis eines Sternschemas (Faktentabelle mit 325.000 Zeilen, 17 DAX-Measures) sowie 5 Handlungsempfehlungen für Geber und NGOs.</li>
+</ul></div>
+<p class="small">In German texts, write numbers with a space before % (32 %) and a dot as the thousands separator (325.000).</p>
+
+<h3>2.3 Cover letter (Anschreiben)</h3>
+<p>One or two sentences are enough. Connect the project to the job: for a data role, stress SQL, validation and Power BI; for a development organisation (e.g. GIZ, KfW, NGOs), stress the question, the findings and the recommendations.</p>
+<div class="copy"><span class="label">Example sentence (English)</span>"In a recent portfolio project, I analysed three million OECD aid records with SQL and Power BI and showed how aid to Afghanistan shifted from state-building to humanitarian support after 2021. The full analysis is on GitHub: github.com/Wadansherzad/aid-flows-analysis."</div>
+<div class="copy"><span class="label">Example sentence (German)</span>„In einem aktuellen Portfolio-Projekt habe ich drei Millionen OECD-Datensätze zur Entwicklungshilfe mit SQL und Power BI analysiert und gezeigt, wie sich die Hilfe für Afghanistan nach 2021 vom Staatsaufbau zur humanitären Hilfe verlagert hat. Die vollständige Analyse finden Sie auf GitHub: github.com/Wadansherzad/aid-flows-analysis.“</div>
+
+<h3 class="new-page" style="break-before:page">2.4 LinkedIn</h3>
+<ul>
+  <li><b>Projects section:</b> Profile → <i>Add profile section</i> → <i>Recommended</i> → <i>Add projects</i>. Use the CV title, 2–3 lines of description, the GitHub link, and add skills: SQL, Python, Power BI, Data Analysis, DuckDB.</li>
+  <li><b>Featured section:</b> add the GitHub link and the findings report PDF, so visitors see them at the top of your profile.</li>
+  <li><b>Headline:</b> name the role you want and two tools, e.g. "Data Analyst | SQL · Power BI · Python | Development cooperation data".</li>
+  <li><b>A post:</b> share one finding with one chart (chart c4 or dashboard page 2 works well). Posts with a clear finding get more attention than "I finished a project".</li>
+</ul>
+<div class="copy"><span class="label">LinkedIn post (draft, edit freely)</span>
+How did aid to Afghanistan change after 2021? I analysed 3 million OECD aid records to find out.<br><br>
+📉 Aid to Afghanistan fell 32% (2022–24 vs 2018–20 average), and it is still falling: $4.3bn in 2022, $2.2bn in 2024.<br>
+🔄 The purpose changed: humanitarian aid went from 12% to 48% of the total, governance &amp; security from 36% to 7%.<br>
+🌍 Across all fragile states, aid stayed flat (−1%) while total aid rose 21%, mostly because of Ukraine.<br><br>
+Tools: SQL (DuckDB), Python, Power BI. Data: OECD Creditor Reporting System.<br>
+Full analysis, code and dashboard: github.com/Wadansherzad/aid-flows-analysis<br><br>
+#DataAnalysis #PowerBI #SQL #DevelopmentCooperation #OpenData</div>
+<p class="small">Attach the chart image (results/charts/c4_sector_shift.png) to the post; posts with an image are shown more often.</p>
+
+<h2>3. Talking about AI use</h2>
+<p>The README says openly that an AI coding assistant helped write the code. Interviewers may ask about it. Answer calmly and specifically: what you decided, what you checked, what you built yourself.</p>
+<div class="qa"><div class="q">"Did you use AI for this project?"</div>
+<div class="a">"Yes, I used Claude Code as a coding assistant for the SQL, the Python scripts and the documentation, and I say so in the README. I set the question and decided the scope, for example ODA only, constant prices and the before/after periods. I ran every step myself and only moved on when the checks passed: row counts, totals, shares adding up to 100%. I built the Power BI dashboard myself and reviewed it page by page; for example, I replaced a hidden slicer with a locked page filter so viewers could not remove the fragile-states filter by accident. I can walk you through any query in the project."</div></div>
+<div class="box warn"><span class="label">What protects you</span>The answer only works if the last sentence is true. Before interviews, go through Guide 1 (Concepts &amp; Code Guide) and practise explaining sections 5, 7, 9, 11, 12 and 13 out loud.</div>
+
+<h2 class="new-page">4. Likely interview questions</h2>
+<h3>4.1 About the data and the domain</h3>
+<div class="qa"><div class="q">What is ODA, and why did you use only ODA?</div>
+<div class="a">"Official development assistance: government aid aimed at development, on concessional terms, as defined by the OECD. The CRS also contains other official flows and private flows, but those are not aid, so I filtered on the ODA category."</div></div>
+<div class="qa"><div class="q">Why disbursements and not commitments?</div>
+<div class="a">"Commitments are promises; disbursements are the money actually paid in a year. To describe what recipients actually received each year, disbursements are the right measure."</div></div>
+<div class="qa"><div class="q">Why constant prices?</div>
+<div class="a">"So that years are comparable. With current prices, part of any increase would just be inflation. The CRS provides inflation-adjusted amounts, and I used those."</div></div>
+<div class="qa"><div class="q">Your totals are lower than official ODA figures. Why?</div>
+<div class="a">"I kept only aid that can be assigned to one country, because the question compares recipients. That removes 42% of ODA value: regional programmes, administration and refugee costs in donor countries. It's the standard basis for recipient comparisons, and I state it as a limitation."</div></div>
+<div class="qa"><div class="q">How did you define fragile states?</div>
+<div class="a">"With the OECD <i>States of Fragility 2025</i> list of 61 contexts, the official definition. I applied the same list to all years, so the trend compares the same countries over time. The trade-off is that a country that became fragile recently also counts as fragile in 2010."</div></div>
+<div class="qa"><div class="q">Why is Türkiye such a large donor to fragile states?</div>
+<div class="a">"Türkiye reports the cost of hosting Syrian refugees in Türkiye as aid to Syria, which the reporting rules allow. So it's not money sent to Syria. It also appears in the data only from 2015. I added a note to the dashboard so nobody misreads it."</div></div>
+<div class="qa"><div class="q">Did the Taliban takeover cause the fall in aid?</div>
+<div class="a">"My analysis can't prove that; it's descriptive. It shows that aid was already falling from 2010, during the troop drawdown, and that the fall sped up after 2021. The timing fits, but proving a cause would need a different method, for example comparing with similar countries."</div></div>
+
+<h3 class="new-page" style="break-before:page">4.2 About the method and tools</h3>
+<div class="qa"><div class="q">Why DuckDB and not pandas?</div>
+<div class="a">"The raw file has 6.3 million rows and 102 columns. Loading that into pandas uses a lot of memory and is slow. DuckDB runs SQL directly on the Parquet file and returns only the aggregated results, so the analysis runs comfortably on a laptop."</div></div>
+<div class="qa"><div class="q">Why Parquet?</div>
+<div class="a">"It's a columnar, compressed format. A query that needs three columns reads only those three. My cleaned data of 3 million rows is 116 MB as Parquet, and data types are preserved, unlike CSV."</div></div>
+<div class="qa"><div class="q">How did you clean the data, and how do you know you didn't lose anything important?</div>
+<div class="a">"Five rules in one SQL file: years 2010–2024, ODA only, country recipients only, exact duplicates and rows with no amount. A Python script counts rows and sums money after each rule, so every drop is visible. For example, the duplicate rule removed only 711 rows, and the last two rules didn't change the total of $2,331bn."</div></div>
+<div class="qa"><div class="q">Why did you remove duplicates before selecting columns?</div>
+<div class="a">"Two rows can look identical in the 23 columns I kept but differ in the ones I dropped, for example in the description. Removing duplicates across all 102 columns first means I only drop true duplicates. I found 68 such look-alike rows and kept them."</div></div>
+<div class="qa"><div class="q">Why compare 2018–20 with 2022–24?</div>
+<div class="a">"Three-year averages smooth out one-off spikes. Equal windows make the comparison fair, and 2021 is left out as a transition year because it mixes both situations."</div></div>
+<div class="qa"><div class="q">How did you validate your results?</div>
+<div class="a">"At every step: row counts before and after, no duplicates or missing keys, groups adding up to the total in every year, sector shares adding up to 100%, and the Power BI fact table total equal to the source total. When I built the dashboard, I checked its numbers against the SQL results too."</div></div>
+<div class="qa"><div class="q">What is a window function? Where did you use one?</div>
+<div class="a">"A calculation across a group of rows that doesn't collapse them. I used <code>ROW_NUMBER() OVER (PARTITION BY scope ORDER BY total DESC)</code> to rank donors separately for Afghanistan and for all fragile states, and <code>SUM() OVER</code> to calculate each donor's share of the total. <code>QUALIFY</code> then keeps the top 10."</div></div>
+
+<h3>4.3 About Power BI</h3>
+<div class="qa"><div class="q">How is your Power BI model built?</div>
+<div class="a">"A star schema: one fact table with disbursements at the grain year × donor × recipient × sector group, 325,000 rows, and four dimension tables for year, donor, recipient and sector. I aggregated in SQL first, so Power BI never sees the 3 million raw rows."</div></div>
+<div class="qa"><div class="q">What does CALCULATE do?</div>
+<div class="a">"It evaluates a measure under a changed filter context. For example, <i>Fragile Aid</i> is <i>Total Aid</i> calculated with an extra filter on is_fragile = TRUE. My before/after measures use REMOVEFILTERS on the year table and then filter on the period, so they ignore the year slicer."</div></div>
+<div class="qa"><div class="q">What was a problem you ran into, and how did you solve it?</div>
+<div class="a">"The dashboard showed a '(Blank)' donor with billions of dollars. I checked the CSV with DuckDB and it was correct, so the problem was the import: Power BI had read the file as Windows-1252 instead of UTF-8, so 'Türkiye' didn't match the donor table. Setting the file origin to UTF-8 fixed it. The lesson: when numbers look wrong, check each step of the pipeline separately."</div></div>
+<div class="qa"><div class="q">Is there anything in your dashboard you would improve?</div>
+<div class="a">"Yes. The <i>Fragile Share %</i> measure removes all recipient filters in its denominator, so if you select one region it shows that region's fragile aid as a share of the world total. With no region selected it's correct. I documented it, and the fix is to remove only the fragile filter in the denominator."</div></div>
+
+<h3 class="new-page" style="break-before:page">4.4 About results and next steps</h3>
+<div class="qa"><div class="q">What is the most important finding?</div>
+<div class="a">"Fragile states got none of the growth in aid: flat at about $103–104bn a year while total aid rose 21%. For organisations working in fragile contexts, that means more competition for the same money."</div></div>
+<div class="qa"><div class="q">What would you recommend to an NGO working in Afghanistan?</div>
+<div class="a">"Plan for budgets that keep shrinking, because aid fell every year after 2021, and diversify funding: Japan is the only top-10 donor that increased. Health is also the only large sector that kept its funding, so it's a good bridge between humanitarian and long-term work."</div></div>
+<div class="qa"><div class="q">What would you do next with more time?</div>
+<div class="a">"Analyse delivery channels: whether aid to Afghanistan moved from the government to UN agencies and NGOs. The CRS records the channel, so the same pipeline could answer it. I would also add commitments to see whether promises fall before payments do."</div></div>
+<div class="qa"><div class="q">What would you do differently?</div>
+<div class="a">"I would set up the full pipeline as one runnable script from the start. Early on, one step only existed in the database because it was run by hand, and I fixed that later so the project rebuilds from scratch."</div></div>
+
+<h2>5. Before an interview: checklist</h2>
+<ul>
+  <li>Open the GitHub page and the dashboard once on the laptop you will use; check that Power BI opens the .pbix.</li>
+  <li>Say the 30-second pitch out loud twice.</li>
+  <li>Know these numbers by heart: <b>3 million</b> records · <b>−1%</b> fragile vs <b>+21%</b> total · Afghanistan <b>−32%</b> · humanitarian <b>12% → 48%</b> · IDA <b>−89%</b>.</li>
+  <li>Be ready to explain one SQL query (the cleaning CTE or the before/after query) and one DAX measure (CALCULATE) line by line.</li>
+  <li>Prepare one limitation and one next step to mention without being asked.</li>
+</ul>
+
+<h2>6. German terms for interviews in Germany</h2>
+<table>
+  <tr><th>English</th><th>Deutsch</th></tr>
+  <tr><td>Official development assistance (ODA)</td><td>Öffentliche Entwicklungsleistungen (ODA)</td></tr>
+  <tr><td>Development cooperation</td><td>Entwicklungszusammenarbeit (EZ)</td></tr>
+  <tr><td>Fragile states / contexts</td><td>Fragile Staaten / Kontexte</td></tr>
+  <tr><td>Disbursements / commitments</td><td>Auszahlungen / Zusagen</td></tr>
+  <tr><td>Constant prices</td><td>Konstante Preise (inflationsbereinigt)</td></tr>
+  <tr><td>Donor / recipient</td><td>Geber / Empfängerland</td></tr>
+  <tr><td>Humanitarian aid</td><td>Humanitäre Hilfe</td></tr>
+  <tr><td>Data cleaning / validation</td><td>Datenbereinigung / Validierung</td></tr>
+  <tr><td>Star schema, fact table, dimension table</td><td>Sternschema, Faktentabelle, Dimensionstabelle</td></tr>
+  <tr><td>Percentage points</td><td>Prozentpunkte</td></tr>
+  <tr><td>Limitation</td><td>Einschränkung / Limitation</td></tr>
+</table>
+
+</body></html>

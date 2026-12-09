@@ -19,6 +19,11 @@ An end-to-end data analysis of **3 million OECD aid records** (2010–2024), bui
 
 Full insights and 5 recommendations for a donor or NGO manager: **[docs/insights.md](docs/insights.md)**.
 
+**Reports (PDF):**
+- 📊 [Findings report](docs/final/2_findings_report.pdf): question, data coverage, method, findings with charts, recommendations, limitations
+- 🛠️ [Concepts & code guide](docs/final/1_concepts_code_guide.pdf): the tools and concepts, explained with the project's real SQL, Python and DAX
+- 🎤 [Sharing & interview guide](docs/final/3_sharing_interview_guide.pdf): how to present the project, with likely interview questions
+
 ![Fragile vs non-fragile](results/charts/c1_fragile_vs_nonfragile.png)
 ![Afghanistan trend](results/charts/c2_afghanistan_trend.png)
 ![Before vs after 2021](results/charts/c3_before_after_2021.png)
@@ -111,5 +116,5 @@ sql/              01–06: load, clean, fragile flag, analysis, Power BI export
 notebooks/        Python pipeline scripts + chart notebook
 results/          summary tables (CSV), charts (PNG), dashboard screenshots
 dashboard/        Power BI file, star-schema CSVs, DAX measures
-docs/             data quality, decisions, insights, progress log
+docs/             data quality, decisions, insights, progress log, final PDFs (docs/final)
 ```
