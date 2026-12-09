@@ -1,0 +1,154 @@
+recipient_iso3,recipient_name,region_name,is_fragile,scope
+AFG,Afghanistan,South & Central Asia,true,Afghanistan
+AGO,Angola,South of Sahara,true,Other fragile
+AIA,Anguilla,Caribbean & Central America,false,Non-fragile
+ALB,Albania,Europe,false,Non-fragile
+ARG,Argentina,South America,false,Non-fragile
+ARM,Armenia,South & Central Asia,false,Non-fragile
+ATG,Antigua and Barbuda,Caribbean & Central America,false,Non-fragile
+AZE,Azerbaijan,South & Central Asia,false,Non-fragile
+BDI,Burundi,South of Sahara,true,Other fragile
+BEN,Benin,South of Sahara,false,Non-fragile
+BFA,Burkina Faso,South of Sahara,true,Other fragile
+BGD,Bangladesh,South & Central Asia,true,Other fragile
+BIH,Bosnia and Herzegovina,Europe,false,Non-fragile
+BLR,Belarus,Europe,false,Non-fragile
+BLZ,Belize,Caribbean & Central America,false,Non-fragile
+BOL,Bolivia,South America,false,Non-fragile
+BRA,Brazil,South America,false,Non-fragile
+BRB,Barbados,Caribbean & Central America,false,Non-fragile
+BTN,Bhutan,South & Central Asia,false,Non-fragile
+BWA,Botswana,South of Sahara,false,Non-fragile
+CAF,Central African Republic,South of Sahara,true,Other fragile
+CHL,Chile,South America,false,Non-fragile
+CHN,China (People's Republic of),Far East Asia,false,Non-fragile
+CIV,Côte d'Ivoire,South of Sahara,true,Other fragile
+CMR,Cameroon,South of Sahara,true,Other fragile
+COD,Democratic Republic of the Congo,South of Sahara,true,Other fragile
+COG,Congo,South of Sahara,true,Other fragile
+COK,Cook Islands,Oceania,false,Non-fragile
+COL,Colombia,South America,false,Non-fragile
+COM,Comoros,South of Sahara,true,Other fragile
+CPV,Cabo Verde,South of Sahara,false,Non-fragile
+CRI,Costa Rica,Caribbean & Central America,false,Non-fragile
+CUB,Cuba,Caribbean & Central America,false,Non-fragile
+DJI,Djibouti,South of Sahara,true,Other fragile
+DMA,Dominica,Caribbean & Central America,false,Non-fragile
+DOM,Dominican Republic,Caribbean & Central America,false,Non-fragile
+DZA,Algeria,North of Sahara,false,Non-fragile
+ECU,Ecuador,South America,false,Non-fragile
+EGY,Egypt,North of Sahara,false,Non-fragile
+ERI,Eritrea,South of Sahara,true,Other fragile
+ETH,Ethiopia,South of Sahara,true,Other fragile
+FJI,Fiji,Oceania,false,Non-fragile
+FSM,Micronesia,Oceania,false,Non-fragile
+GAB,Gabon,South of Sahara,true,Other fragile
+GEO,Georgia,South & Central Asia,false,Non-fragile
+GHA,Ghana,South of Sahara,false,Non-fragile
+GIN,Guinea,South of Sahara,true,Other fragile
+GMB,Gambia,South of Sahara,true,Other fragile
+GNB,Guinea-Bissau,South of Sahara,true,Other fragile
+GNQ,Equatorial Guinea,South of Sahara,true,Other fragile
+GRD,Grenada,Caribbean & Central America,false,Non-fragile
+GTM,Guatemala,Caribbean & Central America,true,Other fragile
+GUY,Guyana,South America,false,Non-fragile
+HND,Honduras,Caribbean & Central America,false,Non-fragile
+HRV,Croatia,Europe,false,Non-fragile
+HTI,Haiti,Caribbean & Central America,true,Other fragile
+IDN,Indonesia,Far East Asia,false,Non-fragile
+IND,India,South & Central Asia,false,Non-fragile
+IRN,Iran,Middle East,true,Other fragile
+IRQ,Iraq,Middle East,true,Other fragile
+JAM,Jamaica,Caribbean & Central America,false,Non-fragile
+JOR,Jordan,Middle East,false,Non-fragile
+KAZ,Kazakhstan,South & Central Asia,false,Non-fragile
+KEN,Kenya,South of Sahara,true,Other fragile
+KGZ,Kyrgyzstan,South & Central Asia,false,Non-fragile
+KHM,Cambodia,Far East Asia,true,Other fragile
+KIR,Kiribati,Oceania,false,Non-fragile
+KNA,Saint Kitts and Nevis,Caribbean & Central America,false,Non-fragile
+LAO,Lao People's Democratic Republic,Far East Asia,true,Other fragile
+LBN,Lebanon,Middle East,true,Other fragile
+LBR,Liberia,South of Sahara,true,Other fragile
+LBY,Libya,North of Sahara,true,Other fragile
+LCA,Saint Lucia,Caribbean & Central America,false,Non-fragile
+LKA,Sri Lanka,South & Central Asia,false,Non-fragile
+LSO,Lesotho,South of Sahara,false,Non-fragile
+MAR,Morocco,North of Sahara,false,Non-fragile
+MDA,Moldova,Europe,false,Non-fragile
+MDG,Madagascar,South of Sahara,true,Other fragile
+MDV,Maldives,South & Central Asia,false,Non-fragile
+MEX,Mexico,Caribbean & Central America,false,Non-fragile
+MHL,Marshall Islands,Oceania,false,Non-fragile
+MKD,North Macedonia,Europe,false,Non-fragile
+MLI,Mali,South of Sahara,true,Other fragile
+MMR,Myanmar,South & Central Asia,true,Other fragile
+MNE,Montenegro,Europe,false,Non-fragile
+MNG,Mongolia,Far East Asia,false,Non-fragile
+MOZ,Mozambique,South of Sahara,true,Other fragile
+MRT,Mauritania,South of Sahara,true,Other fragile
+MSR,Montserrat,Caribbean & Central America,false,Non-fragile
+MUS,Mauritius,South of Sahara,false,Non-fragile
+MWI,Malawi,South of Sahara,true,Other fragile
+MYS,Malaysia,Far East Asia,false,Non-fragile
+MYT,Mayotte,South of Sahara,false,Non-fragile
+NAM,Namibia,South of Sahara,false,Non-fragile
+NER,Niger,South of Sahara,true,Other fragile
+NGA,Nigeria,South of Sahara,true,Other fragile
+NIC,Nicaragua,Caribbean & Central America,true,Other fragile
+NIU,Niue,Oceania,false,Non-fragile
+NPL,Nepal,South & Central Asia,false,Non-fragile
+NRU,Nauru,Oceania,false,Non-fragile
+OMN,Oman,Middle East,false,Non-fragile
+PAK,Pakistan,South & Central Asia,true,Other fragile
+PAN,Panama,Caribbean & Central America,false,Non-fragile
+PER,Peru,South America,false,Non-fragile
+PHL,Philippines,Far East Asia,false,Non-fragile
+PLW,Palau,Oceania,false,Non-fragile
+PNG,Papua New Guinea,Oceania,true,Other fragile
+PRK,Democratic People's Republic of Korea,Far East Asia,true,Other fragile
+PRY,Paraguay,South America,false,Non-fragile
+PSE,West Bank and Gaza Strip,Middle East,true,Other fragile
+RWA,Rwanda,South of Sahara,true,Other fragile
+SDN,Sudan,South of Sahara,true,Other fragile
+SEN,Senegal,South of Sahara,false,Non-fragile
+SHN,Saint Helena,South of Sahara,false,Non-fragile
+SLB,Solomon Islands,Oceania,true,Other fragile
+SLE,Sierra Leone,South of Sahara,true,Other fragile
+SLV,El Salvador,Caribbean & Central America,false,Non-fragile
+SOM,Somalia,South of Sahara,true,Other fragile
+SRB,Serbia,Europe,false,Non-fragile
+SSD,South Sudan,South of Sahara,true,Other fragile
+STP,Sao Tome and Principe,South of Sahara,false,Non-fragile
+SUR,Suriname,South America,false,Non-fragile
+SWZ,Eswatini,South of Sahara,true,Other fragile
+SYC,Seychelles,South of Sahara,false,Non-fragile
+SYR,Syrian Arab Republic,Middle East,true,Other fragile
+TCD,Chad,South of Sahara,true,Other fragile
+TGO,Togo,South of Sahara,true,Other fragile
+THA,Thailand,Far East Asia,false,Non-fragile
+TJK,Tajikistan,South & Central Asia,true,Other fragile
+TKL,Tokelau,Oceania,false,Non-fragile
+TKM,Turkmenistan,South & Central Asia,true,Other fragile
+TLS,Timor-Leste,Far East Asia,true,Other fragile
+TON,Tonga,Oceania,false,Non-fragile
+TTO,Trinidad and Tobago,Caribbean & Central America,false,Non-fragile
+TUN,Tunisia,North of Sahara,false,Non-fragile
+TUR,Türkiye,Europe,false,Non-fragile
+TUV,Tuvalu,Oceania,false,Non-fragile
+TZA,Tanzania,South of Sahara,true,Other fragile
+UGA,Uganda,South of Sahara,true,Other fragile
+UKR,Ukraine,Europe,false,Non-fragile
+URY,Uruguay,South America,false,Non-fragile
+UZB,Uzbekistan,South & Central Asia,false,Non-fragile
+VCT,Saint Vincent and the Grenadines,Caribbean & Central America,false,Non-fragile
+VEN,Venezuela,South America,true,Other fragile
+VNM,Viet Nam,Far East Asia,false,Non-fragile
+VUT,Vanuatu,Oceania,false,Non-fragile
+WLF,Wallis and Futuna,Oceania,false,Non-fragile
+WSM,Samoa,Oceania,false,Non-fragile
+XKV,Kosovo,Europe,false,Non-fragile
+YEM,Yemen,Middle East,true,Other fragile
+ZAF,South Africa,South of Sahara,false,Non-fragile
+ZMB,Zambia,South of Sahara,true,Other fragile
+ZWE,Zimbabwe,South of Sahara,true,Other fragile

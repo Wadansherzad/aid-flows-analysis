@@ -1,0 +1,43 @@
+# --- Data: never commit raw or processed data (too large, re-downloadable) ---
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+# data/sample/ IS committed: small extract so others can run the code
+
+# --- DuckDB database files ---
+*.duckdb
+*.duckdb.wal
+*.db
+
+# --- Large / binary data formats anywhere in the repo ---
+*.zip
+*.7z
+*.gz
+*.parquet
+!data/sample/*.parquet
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Power BI temporary/lock files ---
+~$*.pbix
+*.pbix.bak
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# --- AI assistant working instructions (kept local, see README "How I built this") ---
+CLAUDE.md
+.claude/

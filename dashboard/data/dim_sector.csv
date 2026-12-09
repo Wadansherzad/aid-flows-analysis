@@ -1,0 +1,12 @@
+sector_group,sort_order
+Humanitarian,1
+Governance & security,2
+Health & population,3
+Education,4
+Water & other social,5
+Economic infrastructure,6
+"Production (agri, industry)",7
+Multisector,8
+Budget & food support,9
+Debt relief,10
+Other / unallocated,11

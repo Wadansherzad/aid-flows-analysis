@@ -1,0 +1,62 @@
+recipient_iso3,recipient_name,sof_name,n_severe_dimensions
+AFG,Afghanistan,Afghanistan,6
+AGO,Angola,Angola,2
+BGD,Bangladesh,Bangladesh,1
+BFA,Burkina Faso,Burkina Faso,2
+BDI,Burundi,Burundi,3
+KHM,Cambodia,Cambodia,3
+CMR,Cameroon,Cameroon,3
+CAF,Central African Republic,Central African Republic (the),4
+TCD,Chad,Chad,4
+COM,Comoros,Comoros (the),2
+COG,Congo,Congo (the),3
+CIV,Côte d'Ivoire,Côte d'Ivoire,1
+PRK,Democratic People's Republic of Korea,Korea (the Democratic People's Republic of),3
+COD,Democratic Republic of the Congo,Congo (the Democratic Republic of the),4
+DJI,Djibouti,Djibouti,2
+GNQ,Equatorial Guinea,Equatorial Guinea,3
+ERI,Eritrea,Eritrea,4
+SWZ,Eswatini,Eswatini,2
+ETH,Ethiopia,Ethiopia,3
+GAB,Gabon,Gabon,1
+GMB,Gambia,Gambia (the),0
+GTM,Guatemala,Guatemala,1
+GIN,Guinea,Guinea,3
+GNB,Guinea-Bissau,Guinea-Bissau,1
+HTI,Haiti,Haiti,3
+IRN,Iran,Iran (Islamic Republic of),2
+IRQ,Iraq,Iraq,1
+KEN,Kenya,Kenya,0
+LAO,Lao People's Democratic Republic,Lao People's Democratic Republic (the),1
+LBN,Lebanon,Lebanon,1
+LBR,Liberia,Liberia,1
+LBY,Libya,Libya,1
+MDG,Madagascar,Madagascar,3
+MWI,Malawi,Malawi,1
+MLI,Mali,Mali,2
+MRT,Mauritania,Mauritania,1
+MOZ,Mozambique,Mozambique,2
+MMR,Myanmar,Myanmar,4
+NIC,Nicaragua,Nicaragua,2
+NER,Niger,Niger (the),1
+NGA,Nigeria,Nigeria,2
+PAK,Pakistan,Pakistan,1
+PNG,Papua New Guinea,Papua New Guinea,2
+RWA,Rwanda,Rwanda,1
+SLE,Sierra Leone,Sierra Leone,1
+SLB,Solomon Islands,Solomon Islands,1
+SOM,Somalia,Somalia,5
+SSD,South Sudan,South Sudan,6
+SDN,Sudan,Sudan (the),5
+SYR,Syrian Arab Republic,Syrian Arab Republic (the),5
+TJK,Tajikistan,Tajikistan,3
+TZA,Tanzania,"Tanzania, the United Republic of",1
+TLS,Timor-Leste,Timor-Leste,0
+TGO,Togo,Togo,1
+TKM,Turkmenistan,Turkmenistan,2
+UGA,Uganda,Uganda,2
+VEN,Venezuela,Venezuela (Bolivarian Republic of),1
+PSE,West Bank and Gaza Strip,West Bank and Gaza Strip,1
+YEM,Yemen,Yemen,6
+ZMB,Zambia,Zambia,1
+ZWE,Zimbabwe,Zimbabwe,2
